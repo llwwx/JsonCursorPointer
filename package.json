@@ -1,6 +1,45 @@
 {
- "name":"jsoncursorpointer","displayName":"JsonCursorPointer","description":"Copy a JSON Pointer at your cursor in a local JSON or JSONC document.",
- "version":"0.1.0","publisher":"jsoncursorpointer-local","license":"0BSD","engines":{"vscode":"^1.85.0"},"categories":["Other"],"main":"./extension.cjs",
- "activationEvents":["onCommand:jsoncursorpointer.copy"],"contributes":{"commands":[{"command":"jsoncursorpointer.copy","title":"JSON Cursor Pointer: Copy Pointer"}],"menus":{"editor/context":[{"command":"jsoncursorpointer.copy","when":"editorLangId == json || editorLangId == jsonc","group":"navigation@20"}]}},
- "scripts":{"test":"node --test tests/core.test.cjs"},"dependencies":{"jsonc-parser":"3.3.1"}
+  "name": "jsoncursorpointer",
+  "displayName": "JsonCursorPointer",
+  "description": "Copy a JSON Pointer at your cursor in a local JSON or JSONC document.",
+  "version": "0.1.0",
+  "publisher": "jsoncursorpointer-local",
+  "license": "0BSD",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "main": "./extension.cjs",
+  "activationEvents": [
+    "onCommand:jsoncursorpointer.copy"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "jsoncursorpointer.copy",
+        "title": "JSON Cursor Pointer: Copy Pointer"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "jsoncursorpointer.copy",
+          "when": "editorLangId == json || editorLangId == jsonc",
+          "group": "navigation@20"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/core.test.cjs"
+  },
+  "dependencies": {
+    "jsonc-parser": "3.3.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/llwwx/JsonCursorPointer.git"
+  }
 }

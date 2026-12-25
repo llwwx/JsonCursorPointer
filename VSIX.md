@@ -1,0 +1,15 @@
+# JsonCursorPointer
+
+Copy the JSON Pointer under the cursor in a JSON or JSONC editor.
+
+1. Place the cursor on a key or on its value.
+2. Run **JSON Cursor Pointer: Copy Pointer** from the Command Palette or editor context menu.
+3. Paste the pointer in the receiving tool. In `{"a/b":[{"~k":23}]}`, the value `23` maps to `/a~1b/0/~0k`.
+
+The document root copies an empty string. Syntax errors and duplicate keys stop the copy. No data is uploaded.
+
+## 简体中文
+
+在 JSON 或 JSONC 编辑器中把光标放在键名或值上，从命令面板或右键菜单执行 **JSON Cursor Pointer: Copy Pointer**。上例的数值 `23` 对应 `/a~1b/0/~0k`。根节点会复制空字符串。语法错误或重名键会阻止复制，内容在本机处理。
+
+[Source and complete documentation](https://github.com/llwwx/JsonCursorPointer) · 0BSD · jsonc-parser (MIT)
