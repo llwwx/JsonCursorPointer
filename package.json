@@ -1,7 +1,7 @@
 {
   "name": "jsoncursorpointer",
   "displayName": "JsonCursorPointer",
-  "description": "Copy a JSON Pointer at your cursor in a local JSON or JSONC document.",
+  "description": "Preview or copy JSON Pointers at one or more cursors in JSON and JSONC.",
   "version": "0.1.0",
   "publisher": "jsoncursorpointer-local",
   "license": "0BSD",
@@ -13,13 +13,18 @@
   ],
   "main": "./extension.cjs",
   "activationEvents": [
-    "onCommand:jsoncursorpointer.copy"
+    "onCommand:jsoncursorpointer.copy",
+    "onCommand:jsoncursorpointer.preview"
   ],
   "contributes": {
     "commands": [
       {
         "command": "jsoncursorpointer.copy",
         "title": "JSON Cursor Pointer: Copy Pointer"
+      },
+      {
+        "command": "jsoncursorpointer.preview",
+        "title": "JSON Cursor Pointer: Preview Pointers"
       }
     ],
     "menus": {
@@ -28,6 +33,11 @@
           "command": "jsoncursorpointer.copy",
           "when": "editorLangId == json || editorLangId == jsonc",
           "group": "navigation@20"
+        },
+        {
+          "command": "jsoncursorpointer.preview",
+          "when": "editorLangId == json || editorLangId == jsonc",
+          "group": "navigation@21"
         }
       ]
     }

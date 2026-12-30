@@ -1,14 +1,10 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="JsonCursorPointer · 从键名或值的位置复制 JSON Pointer。" width="730">
-
-**从键名或值的位置复制 JSON Pointer。**
-
-<img src="assets/badges.zh-CN.svg" alt="VS Code · jsonc-parser · 0BSD">
+<img src="assets/banner.zh-CN.svg" width="100%" alt="JsonCursorPointer · 光标所至，路径即得。">
 
 [English](README.md) · **简体中文** · [下载 ZIP](https://github.com/llwwx/JsonCursorPointer/archive/refs/heads/main.zip) · [CI](https://github.com/llwwx/JsonCursorPointer/actions/workflows/ci.yml) · [反馈问题](https://github.com/llwwx/JsonCursorPointer/issues)
 
-[使用场景](#使用场景) · [快速开始](#快速开始) · [工作原理](#工作原理) · [输入与输出](#输入与输出) · [适用边界](#适用边界) · [开发验证](#开发验证) · [许可](#许可)
+**在 VS Code 中按光标位置复制 JSON Pointer，支持 JSON 和 JSONC、多光标与 RFC 6901 转义。**
 
 </div>
 
@@ -20,6 +16,25 @@ node -p "JSON.stringify(require('./core.cjs').pointersAt(require('node:fs').read
 ```
 
 [示例](examples/input.json) 的结果为 `["/a~1b/0/~0k","","/a~1b"]`。任一光标位置无效或存在重复属性时整次复制中止，文档只在本地处理。
+
+<div align="center">
+
+[使用场景](#使用场景) · [快速开始](#快速开始) · [工作原理](#工作原理) · [输入与输出](#输入与输出) · [适用边界](#适用边界) · [开发验证](#开发验证) · [许可](#许可)
+
+</div>
+
+**先看再复制** · 安装扩展后运行 **JSON Cursor Pointer: Preview Pointers**。下图是 VS Code 里三个光标的预览，依次指向 `23`、根节点和键名 `a/b`。
+
+<img src="assets/demo.png" width="100%" alt="VS Code 在指针列表中显示光标位置、转义后的指针和根节点提示。">
+
+| 在预览列表中 | 剪贴板内容 |
+| --- | --- |
+| 选中第 1 个光标，按 Enter | 纯文本 `/a~1b/0/~0k` |
+| 选择 **Copy all 3 pointers** | JSON 数组 `["/a~1b/0/~0k","","/a~1b"]` |
+| 选中根节点 | 空字符串，原剪贴板内容会被清空 |
+| 按 Esc 或切换编辑器 | 不写入 |
+
+可以按路径、行号或列号筛选。列表用引号区分空值与非空值，单项复制时不带外层引号。若预览期间编辑了文档，请重新运行命令。
 
 ## 使用场景
 
@@ -74,6 +89,7 @@ assert.equal(pointerAt(text, 0), '');
 | `offset` | 0 至 `text.length` 的 UTF-16 整数偏移量。光标超出根节点时会报错，包括完整文件结尾之后。 |
 | `pointerAt(text, offset)` | 返回字符串。根节点对应 `""`，空键名增加一个 `/`。 |
 | `jsoncursorpointer.copy` | 单光标复制一个指针，多光标一次写入 JSON 数组。 |
+| `jsoncursorpointer.preview` | 在 VS Code 原生列表中预览路径，再选一条或全部复制。 |
 
 语法错误或任意对象内存在重复键时都会中止复制。光标停在标点上可能对应外层容器，建议定位到具体键名或值。
 
@@ -82,6 +98,8 @@ assert.equal(pointerAt(text, 0), '');
 命令在本机处理当前 JSON 或 JSONC 编辑器。对根节点执行复制可能清空剪贴板，路径也可能含敏感键名。`jsoncursorpointer-local` 是本地打包用的发布者占位标识。这里从源码生成 VSIX，无需通过扩展市场安装。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="VS Code · jsonc-parser · 0BSD">
 
 [CI](.github/workflows/ci.yml) 运行快速开始中的命令。Linux、Windows、macOS 均测试 Node.js 22 与 24，Ubuntu 的 Node.js 24 任务负责打包 VSIX。扩展详情页使用 [VSIX.md](VSIX.md) 里的双语文字说明，GitHub 文档使用仓库自带的 SVG。
 

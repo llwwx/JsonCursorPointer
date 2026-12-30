@@ -1,36 +1,57 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="title" lang="zh-CN">
-<title id="title">JsonCursorPointer · 从键名或值的位置复制 JSON Pointer。</title>
-<defs><linearGradient id="bg" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#0a1423"/><stop offset="1" stop-color="#14263a"/></linearGradient></defs>
-<rect x="0" y="0" width="960" height="280" rx="18" fill="url(#bg)" stroke="none" opacity="1"/>
-<path d="M555 0L429 280" stroke="#9abfff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M587 0L461 280" stroke="#9abfff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M619 0L493 280" stroke="#9abfff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M651 0L525 280" stroke="#9abfff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M683 0L557 280" stroke="#9abfff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M715 0L589 280" stroke="#9abfff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M747 0L621 280" stroke="#9abfff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M779 0L653 280" stroke="#9abfff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M811 0L685 280" stroke="#9abfff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M843 0L717 280" stroke="#9abfff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M875 0L749 280" stroke="#9abfff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M907 0L781 280" stroke="#9abfff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M939 0L813 280" stroke="#9abfff13" stroke-width="1" stroke-dasharray="none"/>
-<path d="M971 0L845 280" stroke="#9abfff13" stroke-width="1" stroke-dasharray="none"/>
-<rect x="38" y="40" width="25" height="5" rx="2" fill="#9abfff" stroke="none" opacity="1"/>
-<text x="76" y="48" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="700" letter-spacing="1.35" fill="#9abfff">VS CODE 扩展</text>
-<text x="36" y="120" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="49.15" font-weight="700" letter-spacing="-1.4" fill="#f6f9ff">JsonCursorPointer</text>
-<text x="39" y="166" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22.00" font-weight="400" letter-spacing="0" fill="#c2d2e4">从键名或值的位置复制 JSON Pointer。</text>
-<rect x="40" y="205" width="75" height="34" rx="17" fill="#192f48" stroke="#2a425e" opacity="1"/>
-<text x="77.5" y="228" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">JSONC</text>
-<rect x="126" y="205" width="86" height="34" rx="17" fill="#192f48" stroke="#2a425e" opacity="1"/>
-<text x="169" y="228" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">数组索引</text>
-<rect x="223" y="205" width="75" height="34" rx="17" fill="#192f48" stroke="#2a425e" opacity="1"/>
-<text x="260.5" y="228" text-anchor="middle" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="600" letter-spacing="0" fill="#f6f9ff">剪贴板</text>
-<rect x="604" y="33" width="320" height="213" rx="14" fill="#0a1727" stroke="#36536e" opacity="1"/>
-<circle cx="632" cy="62" r="5" fill="#9abfff"/>
-<text x="648" y="67" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="14.00" font-weight="600" letter-spacing="1" fill="#9db3ce">本地运行</text>
-<text x="627" y="136" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="37.01" font-weight="700" letter-spacing="0" fill="#9abfff">/a~1b/0/~0k</text>
-<text x="629" y="168" text-anchor="start" font-family="Inter, Segoe UI, Arial, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="16.00" font-weight="400" letter-spacing="0" fill="#c2d2e4">偏移量 14 处的路径</text>
-<path d="M629 187L898 187" stroke="#2a425e" stroke-width="1" stroke-dasharray="none"/>
-<text x="630" y="220" text-anchor="start" font-family="Consolas, Menlo, DejaVu Sans Mono, Microsoft YaHei, monospace" font-size="15.00" font-weight="400" letter-spacing="0" fill="#9db3ce">core.cjs  /  pointerAt</text>
+<title id="title">JsonCursorPointer · 光标所至，路径即得。</title>
+<defs></defs>
+<rect x="0" y="0" width="960" height="280" rx="0" fill="#101F35" stroke="none" stroke-width="1" opacity="1"/>
+<path d="M533 12L533 268" fill="none" stroke="#7091B2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.09"/>
+<path d="M557 12L557 268" fill="none" stroke="#7091B2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.09"/>
+<path d="M581 12L581 268" fill="none" stroke="#7091B2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.09"/>
+<path d="M605 12L605 268" fill="none" stroke="#7091B2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.09"/>
+<path d="M629 12L629 268" fill="none" stroke="#7091B2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.09"/>
+<path d="M653 12L653 268" fill="none" stroke="#7091B2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.09"/>
+<path d="M677 12L677 268" fill="none" stroke="#7091B2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.09"/>
+<path d="M701 12L701 268" fill="none" stroke="#7091B2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.09"/>
+<path d="M725 12L725 268" fill="none" stroke="#7091B2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.09"/>
+<path d="M749 12L749 268" fill="none" stroke="#7091B2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.09"/>
+<path d="M773 12L773 268" fill="none" stroke="#7091B2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.09"/>
+<path d="M797 12L797 268" fill="none" stroke="#7091B2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.09"/>
+<path d="M821 12L821 268" fill="none" stroke="#7091B2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.09"/>
+<path d="M845 12L845 268" fill="none" stroke="#7091B2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.09"/>
+<path d="M869 12L869 268" fill="none" stroke="#7091B2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.09"/>
+<path d="M893 12L893 268" fill="none" stroke="#7091B2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.09"/>
+<path d="M917 12L917 268" fill="none" stroke="#7091B2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.09"/>
+<path d="M533 12L924 12" fill="none" stroke="#7091B2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.09"/>
+<path d="M533 36L924 36" fill="none" stroke="#7091B2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.09"/>
+<path d="M533 60L924 60" fill="none" stroke="#7091B2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.09"/>
+<path d="M533 84L924 84" fill="none" stroke="#7091B2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.09"/>
+<path d="M533 108L924 108" fill="none" stroke="#7091B2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.09"/>
+<path d="M533 132L924 132" fill="none" stroke="#7091B2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.09"/>
+<path d="M533 156L924 156" fill="none" stroke="#7091B2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.09"/>
+<path d="M533 180L924 180" fill="none" stroke="#7091B2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.09"/>
+<path d="M533 204L924 204" fill="none" stroke="#7091B2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.09"/>
+<path d="M533 228L924 228" fill="none" stroke="#7091B2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.09"/>
+<path d="M533 252L924 252" fill="none" stroke="#7091B2" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.09"/>
+<rect x="545" y="27" width="381" height="224" rx="7" fill="#142B46" stroke="#42627E" stroke-width="1" opacity="1"/>
+<rect x="545" y="27" width="381" height="33" rx="6" fill="#203752" stroke="none" stroke-width="1" opacity="1"/>
+<text x="564" y="49" text-anchor="start" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="15" font-weight="500" letter-spacing="0" fill="#91D1FF" xml:space="preserve" style="white-space:pre;">{ }   input.json</text>
+<rect x="546" y="129" width="379" height="33" rx="0" fill="#254162" stroke="none" stroke-width="1" opacity="1"/>
+<text x="571" y="88" text-anchor="end" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="14" font-weight="500" letter-spacing="0" fill="#93AEC7" xml:space="preserve" style="white-space:pre;">1</text>
+<text x="601" y="88" text-anchor="start" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="19" font-weight="500" letter-spacing="0" fill="#F0F7FD" xml:space="preserve" style="white-space:pre;">{</text>
+<text x="571" y="117" text-anchor="end" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="14" font-weight="500" letter-spacing="0" fill="#93AEC7" xml:space="preserve" style="white-space:pre;">2</text>
+<text x="601" y="117" text-anchor="start" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="19" font-weight="500" letter-spacing="0" fill="#9DE5D0" xml:space="preserve" style="white-space:pre;">  &quot;a/b&quot;: [</text>
+<text x="571" y="146" text-anchor="end" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="14" font-weight="500" letter-spacing="0" fill="#93AEC7" xml:space="preserve" style="white-space:pre;">3</text>
+<text x="601" y="146" text-anchor="start" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="19" font-weight="500" letter-spacing="0" fill="#FFE1A0" xml:space="preserve" style="white-space:pre;">    { &quot;~k&quot;: 23 }</text>
+<text x="571" y="175" text-anchor="end" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="14" font-weight="500" letter-spacing="0" fill="#93AEC7" xml:space="preserve" style="white-space:pre;">4</text>
+<text x="601" y="175" text-anchor="start" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="19" font-weight="500" letter-spacing="0" fill="#F0F7FD" xml:space="preserve" style="white-space:pre;">  ]</text>
+<text x="571" y="204" text-anchor="end" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="14" font-weight="500" letter-spacing="0" fill="#93AEC7" xml:space="preserve" style="white-space:pre;">5</text>
+<text x="601" y="204" text-anchor="start" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="19" font-weight="500" letter-spacing="0" fill="#F0F7FD" xml:space="preserve" style="white-space:pre;">}</text>
+<path d="M726 131L726 153" fill="none" stroke="#FAFBFF" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<rect x="653" y="175" width="253" height="44" rx="4" fill="#081727" stroke="#91D1FF" stroke-width="1" opacity="1"/>
+<text x="780" y="203" text-anchor="middle" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="19" font-weight="520" letter-spacing="0" fill="#91D1FF" xml:space="preserve" style="white-space:pre;">/a~1b/0/~0k</text>
+<g transform="translate(39 27) scale(0.92)" color="#91D1FF" fill="none" stroke="#91D1FF" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3H2v26h3M26 3h4v26h-4M19 8 10 24M14 8l-4 7"/></g>
+<text x="82" y="48" text-anchor="start" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="15" font-weight="650" letter-spacing="2" fill="#91D1FF" xml:space="preserve" style="white-space:pre;">编辑器  /  VS CODE</text>
+<text x="38" y="128" text-anchor="start" font-family="Segoe UI,Arial,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="54" font-weight="680" letter-spacing="-1.6" fill="#F0F7FD" xml:space="preserve" style="white-space:pre;">JsonCursorPointer</text>
+<text x="41" y="171" text-anchor="start" font-family="Segoe UI,Arial,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="24" font-weight="400" letter-spacing="0" fill="#C6DBF4" xml:space="preserve" style="white-space:pre;">光标所至，路径即得。</text>
+<path d="M42 212L78 212" fill="none" stroke="#91D1FF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" opacity="1"/>
+<text x="42" y="248" text-anchor="start" font-family="Segoe UI,Arial,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,sans-serif" font-size="15" font-weight="500" letter-spacing="0" fill="#C6DBF4" xml:space="preserve" style="white-space:pre;">RFC 6901 指针</text>
+<text x="234" y="248" text-anchor="start" font-family="Cascadia Mono,Consolas,Liberation Mono,Courier New,Microsoft YaHei,PingFang SC,Noto Sans CJK SC,monospace" font-size="17" font-weight="600" letter-spacing="0" fill="#91D1FF" xml:space="preserve" style="white-space:pre;">/a~1b/0/~0k</text>
 </svg>

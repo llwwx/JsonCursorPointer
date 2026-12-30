@@ -206,3 +206,105 @@ test("one parse snapshot and one clipboard write for a complete selection set", 
   assert.equal(info.length, 1);
   assert.equal(writes.length, 1);
 });
+
+function previewFixture(text, offsets, pick) {
+  const { registerPreview } = require("../extension.cjs");
+  let callback, items;
+  const writes = [],
+    info = [],
+    errors = [];
+  const editor = {
+    document: {
+      version: 2,
+      languageId: "jsonc",
+      getText: () => text,
+      offsetAt: (p) => p.character,
+    },
+    selections: offsets.map((character) => ({ active: { line: 0, character } })),
+  };
+  const host = {
+    window: {
+      activeTextEditor: editor,
+      showQuickPick: async (list, opts) => {
+        items = list;
+        assert.ok(opts.matchOnDescription);
+        return pick?.(list, editor, host);
+      },
+      showInformationMessage: (x) => info.push(x),
+      showErrorMessage: (x) => errors.push(x),
+    },
+    env: { clipboard: { writeText: async (v) => writes.push(v) } },
+    commands: {
+      registerCommand: (id, handler) => {
+        assert.equal(id, "jsoncursorpointer.preview");
+        callback = handler;
+        return { dispose() {} };
+      },
+    },
+  };
+  registerPreview(host, { subscriptions: [] });
+  return { run: callback, writes, errors, info, list: () => items };
+}
+test("preview chooses one path or copies the ordered array in one write", async () => {
+  const sample = '{"a/b":[{"~k":23}]}';
+  for (const [i, value] of [
+    [0, '["/a~1b/0/~0k","","/a~1b"]'],
+    [1, "/a~1b/0/~0k"],
+    [2, ""],
+    [3, "/a~1b"],
+  ]) {
+    const x = previewFixture(sample, [14, 0, 2], (items) => items[i]);
+    await x.run();
+    assert.match(x.list()[1].description, /Ln 1.*Col 15/);
+    assert.match(x.list()[2].detail, /root/);
+    assert.deepEqual(x.errors, []);
+    assert.deepEqual(x.writes, [value]);
+    assert.equal(x.info.length, 1);
+  }
+});
+test("preview escapes line breaks, icon syntax and direction controls only for display", async () => {
+  const key = "a\n$(lock)\u202e";
+  const text = JSON.stringify({ [key]: true });
+  const x = previewFixture(text, [text.indexOf("true")], (items) => items[0]);
+  await x.run();
+  assert.equal(x.list().length, 1);
+  assert.ok(!x.list()[0].label.includes("\n"));
+  assert.ok(x.list()[0].label.includes("\\$(lock)\\u202e"));
+  assert.deepEqual(x.writes, ["/" + key]);
+});
+test("dismissed, invalid and stale previews never touch the clipboard", async () => {
+  const choices = [
+    undefined,
+    (items, e) => {
+      e.document.version++;
+      return items[0];
+    },
+    (items, e, host) => {
+      host.window.activeTextEditor = null;
+      return items[0];
+    },
+  ];
+  for (const pick of choices) {
+    const x = previewFixture('{"a":3}', [2], pick);
+    await x.run();
+    assert.deepEqual(x.writes, []);
+    assert.equal(x.info.length, 0);
+    assert.equal(x.errors.length, pick ? 1 : 0);
+  }
+  const invalid = previewFixture('{"a":3,"a":4}', [2], (items) => items[0]);
+  await invalid.run();
+  assert.equal(invalid.list(), undefined);
+  assert.deepEqual(invalid.writes, []);
+  assert.match(invalid.errors[0], /Duplicate/);
+});
+test("both commands are discoverable in JSON and JSONC editors", () => {
+  const manifest = require("../package.json");
+  for (const command of ["jsoncursorpointer.copy", "jsoncursorpointer.preview"]) {
+    assert.ok(manifest.activationEvents.includes("onCommand:" + command));
+    assert.ok(manifest.contributes.commands.some((x) => x.command === command));
+    assert.equal(
+      manifest.contributes.menus["editor/context"].find((x) => x.command === command).when,
+      "editorLangId == json || editorLangId == jsonc",
+    );
+  }
+});
