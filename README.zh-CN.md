@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="JsonCursorPointer · 从键名或值的位置复制 JSON Pointer。" width="960">
+<img src="assets/banner.zh-CN.svg" alt="JsonCursorPointer · 从键名或值的位置复制 JSON Pointer。" width="730">
 
 **从键名或值的位置复制 JSON Pointer。**
 
@@ -11,6 +11,15 @@
 [使用场景](#使用场景) · [快速开始](#快速开始) · [工作原理](#工作原理) · [输入与输出](#输入与输出) · [适用边界](#适用边界) · [开发验证](#开发验证) · [许可](#许可)
 
 </div>
+
+**1 分钟上手** · 在 JSONC 配置里一次复制多处路径。使用 Node.js 22 或 24，在仓库根目录运行
+
+```sh
+npm ci
+node -p "JSON.stringify(require('./core.cjs').pointersAt(require('node:fs').readFileSync('examples/input.json','utf8'), [14,0,2]))"
+```
+
+[示例](examples/input.json) 的结果为 `["/a~1b/0/~0k","","/a~1b"]`。任一光标位置无效或存在重复属性时整次复制中止，文档只在本地处理。
 
 ## 使用场景
 
@@ -51,6 +60,12 @@ assert.equal(pointerAt(text, text.indexOf('23')), '/a~1b/0/~0k');
 assert.equal(pointerAt(text, 0), '');
 ```
 
+### 一次复制多条路径
+
+在目标字段上放置多个光标，执行一次 **JSON Cursor Pointer: Copy Pointer**。单光标仍复制纯文本。多光标按编辑器给出的选择顺序复制 JSON 数组，保留重复路径、空根指针和键名中的换行。每个选区使用活动端位置。
+
+`pointersAt(text, offsets)` 只解析一次文档快照，接受 1 到 10,000 个偏移量。命令先验证全部位置，再写入剪贴板，多光标通知只显示条数。
+
 ## 输入与输出
 
 | 输入 | 行为 |
@@ -58,7 +73,7 @@ assert.equal(pointerAt(text, 0), '');
 | `text` | JSON 或 JSONC，最多 2,000,000 个 UTF-16 码元。支持注释和尾随逗号。 |
 | `offset` | 0 至 `text.length` 的 UTF-16 整数偏移量。光标超出根节点时会报错，包括完整文件结尾之后。 |
 | `pointerAt(text, offset)` | 返回字符串。根节点对应 `""`，空键名增加一个 `/`。 |
-| `jsoncursorpointer.copy` | 只把指针写入剪贴板并显示通知。 |
+| `jsoncursorpointer.copy` | 单光标复制一个指针，多光标一次写入 JSON 数组。 |
 
 语法错误或任意对象内存在重复键时都会中止复制。光标停在标点上可能对应外层容器，建议定位到具体键名或值。
 

@@ -1,4 +1,5 @@
-const { pointerAt } = require("./core.cjs");
+"use strict";
+const { pointersAt } = require("./core.cjs");
 function register(vscode, context) {
   context.subscriptions.push(
     vscode.commands.registerCommand("jsoncursorpointer.copy", async () => {
@@ -8,13 +9,20 @@ function register(vscode, context) {
         return;
       }
       try {
-        const ptr = pointerAt(
+        const selections = editor.selections?.length ? editor.selections : [editor.selection];
+        const paths = pointersAt(
           editor.document.getText(),
-          editor.document.offsetAt(editor.selection.active),
+          selections.map(({ active }) => editor.document.offsetAt(active)),
         );
-        await vscode.env.clipboard.writeText(ptr);
+        // A JSON array preserves root pointers and embedded line breaks unambiguously.
+        const many = paths.length > 1;
+        await vscode.env.clipboard.writeText(many ? JSON.stringify(paths) : paths[0]);
         vscode.window.showInformationMessage(
-          ptr === "" ? "Copied empty root pointer" : "Copied " + ptr,
+          many
+            ? "Copied " + paths.length + " JSON pointers"
+            : paths[0] === ""
+              ? "Copied empty root pointer"
+              : "Copied " + paths[0],
         );
       } catch (e) {
         vscode.window.showErrorMessage(e.message);

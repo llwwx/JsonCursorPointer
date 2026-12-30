@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="JsonCursorPointer · Copy a JSON Pointer from a key or value." width="960">
+<img src="assets/banner.svg" alt="JsonCursorPointer · Copy a JSON Pointer from a key or value." width="730">
 
 **Copy a JSON Pointer from a key or value.**
 
@@ -11,6 +11,15 @@
 [Why it helps](#why-it-helps) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Input and output](#input-and-output) · [Limits](#limits) · [Development](#development) · [License](#license)
 
 </div>
+
+**One-minute demo** · Copy several configuration paths from a JSONC document in one command. From a checkout with Node.js 22 or 24, run
+
+```sh
+npm ci
+node -p "JSON.stringify(require('./core.cjs').pointersAt(require('node:fs').readFileSync('examples/input.json','utf8'), [14,0,2]))"
+```
+
+The [example](examples/input.json) gives `["/a~1b/0/~0k","","/a~1b"]`. An invalid cursor or a duplicate property stops the whole copy. The document stays local.
 
 ## Why it helps
 
@@ -51,6 +60,12 @@ assert.equal(pointerAt(text, text.indexOf('23')), '/a~1b/0/~0k');
 assert.equal(pointerAt(text, 0), '');
 ```
 
+### Copy several paths
+
+Add cursors on the fields you need and run **JSON Cursor Pointer: Copy Pointer** once. One selection still copies plain text. Multiple selections copy a JSON array in editor selection order, including repeated paths. Empty root pointers and line breaks in names remain unambiguous. Every path uses the active end of its selection.
+
+`pointersAt(text, offsets)` parses one snapshot and accepts 1–10,000 offsets. The command validates all of them before it writes to the clipboard. Its multi-cursor notification reports only the count.
+
 ## Input and output
 
 | Input | Behavior |
@@ -58,7 +73,7 @@ assert.equal(pointerAt(text, 0), '');
 | `text` | JSON or JSONC, up to 2,000,000 UTF-16 code units. Comments and trailing commas are allowed. |
 | `offset` | Integer UTF-16 offset from 0 through `text.length`. A cursor outside the root node, including at the end of a complete file, produces an error. |
 | `pointerAt(text, offset)` | Returns a string. The root returns `""` and a property with an empty name adds `/`. |
-| `jsoncursorpointer.copy` | Writes only the pointer to the clipboard and displays a notification. |
+| `jsoncursorpointer.copy` | Copies one pointer, or a JSON array for multiple cursors, in a single write. |
 
 Invalid syntax and duplicate names anywhere in an object stop the copy. A cursor on punctuation may refer to a containing node. Prefer a key or a value for an exact selection.
 

@@ -126,3 +126,83 @@ test("editor and clipboard errors leave no false success notification", async ()
   assert.equal(errors.at(-1), "Clipboard unavailable");
   assert.equal(info.length, 1);
 });
+
+test("cursor order, root paths, repeated keys and embedded newlines round-trip", () => {
+  const { pointersAt } = require("../core.cjs");
+  const text = '{"x\\ny":3, "a/b":[true], "":0,}';
+  const offsets = [
+    text.indexOf("true"),
+    0,
+    text.indexOf("3"),
+    text.indexOf("a/b"),
+    text.indexOf("true"),
+    text.indexOf("0"),
+  ];
+  const expected = ["/a~1b/0", "", "/x\ny", "/a~1b", "/a~1b/0", "/"];
+  assert.deepEqual(pointersAt(text, offsets), expected);
+  assert.deepEqual(JSON.parse(JSON.stringify(pointersAt(text, offsets))), expected);
+  assert.deepEqual(
+    offsets.map((n) => pointerAt(text, n)),
+    expected,
+  );
+});
+test("invalid offsets or ambiguous properties reject the entire request", () => {
+  const { pointersAt } = require("../core.cjs");
+  const text = '{"a":1}';
+  for (const offsets of [
+    null,
+    [],
+    [0, text.length],
+    [-1, 0],
+    [0, null],
+    Array(2),
+    Array(10001).fill(0),
+  ]) {
+    assert.throws(() => pointersAt(text, offsets));
+  }
+  assert.equal(pointersAt(text, Array(10000).fill(0)).length, 10000);
+  assert.throws(() => pointersAt('{"a":1,"x":{"y":2,"y":3}}', [0, 1]), /Duplicate/);
+});
+test("one parse snapshot and one clipboard write for a complete selection set", async () => {
+  let callback,
+    reads = 0;
+  const writes = [],
+    errors = [],
+    info = [];
+  const text = '{"a/b":[{"~k":23}]}';
+  const editor = {
+    document: {
+      languageId: "jsonc",
+      getText() {
+        reads++;
+        return text;
+      },
+      offsetAt: (o) => o,
+    },
+    selections: [{ active: 14 }, { active: 0 }, { active: 2 }],
+  };
+  const vscode = {
+    commands: {
+      registerCommand(id, cb) {
+        callback = cb;
+        return { dispose() {} };
+      },
+    },
+    window: {
+      activeTextEditor: editor,
+      showInformationMessage: (s) => info.push(s),
+      showErrorMessage: (s) => errors.push(s),
+    },
+    env: { clipboard: { writeText: async (s) => writes.push(s) } },
+  };
+  register(vscode, { subscriptions: [] });
+  await callback();
+  assert.equal(reads, 1);
+  assert.deepEqual(writes, ['["/a~1b/0/~0k","","/a~1b"]']);
+  assert.equal(info.length, 1);
+  editor.selections.push({ active: text.length });
+  await callback();
+  assert.equal(errors.length, 1);
+  assert.equal(info.length, 1);
+  assert.equal(writes.length, 1);
+});
